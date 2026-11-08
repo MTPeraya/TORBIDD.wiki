@@ -9,7 +9,6 @@
 
 ### 🏗️ System Design
 - [System Architecture](https://github.com/MTPeraya/TORBIDD/wiki/System-Architecture)
-- [Technology Stack](https://github.com/MTPeraya/TORBIDD/wiki/Technology-Stack)
 - [Database Design](https://github.com/MTPeraya/TORBIDD/wiki/Database-Design)
 - [UI/UX Design & Prototype](https://github.com/MTPeraya/TORBIDD/wiki/UI-UX-Design)
 
