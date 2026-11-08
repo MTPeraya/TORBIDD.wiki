@@ -12,7 +12,6 @@ This wiki provides project information, technical documentation, development gui
 
 ### System Design
 - [System Architecture](System-Architecture)
-- [Technology Stack](Technology-Stack)
 - [Database Design](Database-Design)
 - [UI/UX Design & Prototype](UI-UX-Design)
 
