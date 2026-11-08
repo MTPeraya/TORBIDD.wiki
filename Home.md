@@ -16,6 +16,12 @@ This wiki provides project information, technical documentation, development gui
 - [Database Design](Database-Design)
 - [UI/UX Design & Prototype](UI-UX-Design)
 
+### 📋 Requirements & Features
+- [Feature Overview](Feature-Overview)
+- [Use Case Documentation](Use-Case-Documentation)
+- [Feature Details](Feature-Details)
+- [Requirement Traceability](Requirement-Traceability)
+
 ### Development
 - [Development Setup](Development-Setup)
 - [API Documentation](API-Documentation)
