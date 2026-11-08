@@ -179,6 +179,6 @@ Refer to the Software Requirements Specification for the complete functional req
 
 ## 8. References
 
-- [[TORBIDD Repository](https://github.com/MTPeraya/TORBIDD?utm_source=chatgpt.com)](https://github.com/MTPeraya/TORBIDD?utm_source=chatgpt.com)
-- [[TORBIDD Software Requirements Specification](https://github.com/MTPeraya/TORBIDD/blob/main/docs/TORBIDD%20SRS.pdf?utm_source=chatgpt.com)](https://github.com/MTPeraya/TORBIDD/blob/main/docs/TORBIDD%20SRS.pdf)
-- [[TORBIDD GitHub Project Board](https://github.com/users/MTPeraya/projects/2/views/1)](https://github.com/users/MTPeraya/projects/2/views/1)
+- [TORBIDD Repository](https://github.com/MTPeraya/TORBIDD)
+- [TORBIDD Software Requirements Specification](https://github.com/MTPeraya/TORBIDD/blob/main/docs/TORBIDD%20SRS.pdf)
+- [TORBIDD GitHub Project Board](https://github.com/users/MTPeraya/projects/2/views/1)
