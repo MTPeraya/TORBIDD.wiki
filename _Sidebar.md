@@ -1,6 +1,4 @@
-# TORBIDD
-
-**Software Procurement Intelligence Platform**
+## TORBIDD *Software Procurement Intelligence Platform*
 
 ---
 
