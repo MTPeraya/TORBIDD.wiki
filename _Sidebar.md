@@ -4,7 +4,7 @@
 
 ### 🏠 Project
 - [Home](https://github.com/MTPeraya/TORBIDD/wiki/Home)
-- [Project Source of Truth](https://github.com/MTPeraya/TORBIDD/wiki/Project-Source-of-Truth)
+- [Project Source of Truth & Documentation Guidelines](Project-Source-of-Truth-&-Documentation-Guidelines)
 - [Software Requirements Specification](https://github.com/MTPeraya/TORBIDD/blob/main/docs/TORBIDD%20SRS.pdf)
 
 ### 🏗️ System Design
