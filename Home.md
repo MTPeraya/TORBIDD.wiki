@@ -8,7 +8,7 @@ This wiki provides project information, technical documentation, development gui
 
 ### Project Overview
 - [Project Source of Truth & Documentation Guidelines](Project-Source-of-Truth-&-Documentation-Guidelines)
-- [System Requirements Specification (SRS)](SRS)
+- [Software Requirements Specification (SRS)](https://github.com/MTPeraya/TORBIDD/blob/main/docs/TORBIDD%20SRS.pdf)
 
 ### System Design
 - [System Architecture](System-Architecture)
