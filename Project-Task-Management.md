@@ -1,4 +1,4 @@
-# TORBIDD — Project & Task Management
+# Project & Task Management
 
 ## 1. Management Methodology
 
