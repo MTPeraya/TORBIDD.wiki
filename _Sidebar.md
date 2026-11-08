@@ -25,7 +25,6 @@
 - [Technical Decisions (ADR)](https://github.com/MTPeraya/TORBIDD/wiki/Technical-Decisions)
 
 ### 🧪 Testing & QA
-- [Requirement Traceability](https://github.com/MTPeraya/TORBIDD/wiki/Requirement-Traceability)
 - [Testing Documentation](https://github.com/MTPeraya/TORBIDD/wiki/Testing-Documentation)
 
 ---
