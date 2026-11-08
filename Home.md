@@ -7,7 +7,7 @@ This wiki provides project information, technical documentation, development gui
 ## Documentation
 
 ### Project Overview
-- [Project Source of Truth & Documentation Guidelines](Project-Source-of-Truth-and-Documentation-Guidelines)
+- [Project Source of Truth & Documentation Guidelines](Project-Source-of-Truth-&-Documentation-Guidelines)
 - [System Requirements Specification (SRS)](SRS)
 
 ### System Design
