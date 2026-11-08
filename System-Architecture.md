@@ -1,184 +1,112 @@
 # System Architecture
 
-## 1. Overview
+## 1. Executive Architecture Summary
 
-TORBIDD is a web-based Software Procurement Intelligence Platform designed to collect, process, organize, and present public procurement opportunities published by Thai government agencies.
+TORBIDD (**Software Procurement Intelligence Platform**) is a modern, full-stack intelligence platform built on **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **MongoDB Atlas**, and **Google Cloud Vertex AI (Gemini 1.5)**.
 
-The system acts as an aggregation and intelligence layer between public government procurement sources and users. It collects procurement announcements and Terms of Reference (TOR) documents, uses AI-assisted processing to extract and classify information, stores structured procurement records, and provides a searchable web interface.
+The platform continuously aggregates public software procurement notices and Terms of Reference (TOR) specifications from Thai government portals, extracts and classifies software opportunities with Large Language Models (LLMs), evaluates bidder qualifications, benchmarks historical award prices, and delivers proactive notifications to technology vendors.
 
-TORBIDD does not replace or modify existing government procurement systems. It only consumes publicly available procurement information.
+```mermaid
+flowchart TD
+    subgraph ExternalSources["External Public Data Sources"]
+        BMA["BMA e-Procurement\n(egp2.bangkok.go.th)"]
+        EGP["Comptroller General e-GP\n(gprocurement.go.th)"]
+        DGA["Open Government Data\n(data.go.th)"]
+    end
 
-## 2. High-Level Architecture
+    subgraph IngestionLayer["Ingestion & Normalization Layer"]
+        Crawler["Crawler & Polling Clients\n(bma-client, egp-client, dga-client)"]
+        Resilience["Resilience & Retry Policies\n(Exponential Backoff & DLQ)"]
+        Normalizer["Normalizer & Transformation\n(Thai Buddhist Era Dates, Currency)"]
+    end
 
-The system consists of the following main components:
+    subgraph AILayer["AI Intelligence Layer (Server-Side)"]
+        VertexClient["Vertex AI Client (asia-southeast1)"]
+        Classifier["Project Classifier\n(Gemini 1.5 Flash)"]
+        TORExtractor["TOR Clause & Qualification Extractor\n(Gemini 1.5 Pro)"]
+    end
 
-1. **Government Data Sources** – Provide public procurement announcements and TOR documents.
-2. **Data Collection** – Collects procurement information from supported government sources.
-3. **AI Processing** – Uses Google Cloud Vertex AI for TOR document processing, information extraction, and classification.
-4. **Data Validation and Administration** – Validates extracted information and supports administrator review when necessary.
-5. **Database** – Stores structured procurement information and related system data using MongoDB Atlas.
-6. **Web Application** – Provides the user interface for searching, viewing, comparing, and monitoring procurement opportunities.
+    subgraph CoreBackend["Next.js App Router (Server Services)"]
+        RouteHandlers["Route Handlers (/api/*)"]
+        MatchingEngine["Procurement Matching Engine"]
+        DiffScanner["Procurement Diff & Deadline Scanner"]
+        AdminService["Admin Review & Override Console"]
+    end
 
-### Architecture Flow
-![TORBIDD System Architecture and Data Flow](./docs/TORBIDD%20System%20Architecture%20and%20Data%20Flow.png)
+    subgraph StorageLayer["Data & Persistence Layer"]
+        Mongo["MongoDB Atlas\n(Mongoose ODM + Connection Pooling)"]
+        Collections["Projects | Historical | Notifications\nBookmarks | UserSettings | SyncLogs"]
+    end
 
-## 3. Architecture Components
+    subgraph Frontend["Presentation Layer (Client & Server Components)"]
+        UI["AppShell & Topbar / Sidebar\n(Dark/Light Theme + Bilingual TH/EN)"]
+        Explorer["Opportunities Explorer & Filters"]
+        DetailView["Detail View (TOR Viewer & Go/No-Go Checklist)"]
+        HistoricalView["Historical Analytics & Chart.js Visualizers"]
+        NotifCenter["Notification Center & Feed"]
+    end
 
-### 3.1 Government Data Sources
+    ExternalSources --> Crawler
+    Crawler --> Resilience --> Normalizer
+    Normalizer --> RouteHandlers
+    RouteHandlers --> VertexClient
+    VertexClient --> Classifier
+    VertexClient --> TORExtractor
+    Classifier & TORExtractor --> StorageLayer
+    StorageLayer --> CoreBackend
+    CoreBackend --> UI
+    UI --> Explorer & DetailView & HistoricalView & NotifCenter
+```
 
-TORBIDD collects publicly available procurement announcements and documents from government sources.
+---
 
-The SRS identifies the following initial sources:
+## 2. Multi-Tier System Decomposition
 
-- Bangkok Metropolitan Administration (BMA) e-Procurement
-- Electronic Government Procurement (e-GP)
-- Open Government Data of Thailand (data.go.th)
+### 2.1 Presentation Tier (Client Layer)
+- **Framework**: Next.js 16 App Router using React 19 Client & Server Components.
+- **State & Context**:
+  - `ThemeContext`: Dark and light mode toggle with system preference auto-detection.
+  - `LanguageContext`: Full bilingual support (Thai - ภาษาไทย & English) with Buddhist Era (B.E.) date handling.
+  - `ToastContext`: Dynamic notifications for bookmarking, sync feedback, and error handling.
+  - `AuthContext`: Role-aware session state (`admin` vs. `user`).
+- **Data Visualization**: Chart.js and `react-chartjs-2` for historical pricing distributions, budget breakdowns, and agency spending comparisons.
 
-The system depends on the availability and accessibility of these external sources.
+### 2.2 Server & Route Handler Tier (Application Logic)
+- **Runtime**: Node.js v20+ inside Next.js Route Handlers (`src/app/api/*`).
+- **Validation**: Schema-level input enforcement via **Zod** on all mutation and query inputs.
+- **Services**:
+  - `services/ingestion/`: Ingestion pipelines for municipal and national procurement endpoints.
+  - `services/transformation/`: Normalizes non-standard Thai dates, parses currency formats, and standardizes agency names.
+  - `services/ai/`: Wrappers for Google Cloud Vertex AI SDK.
+  - `services/notifications/`: Matching rules, notification deduplication, and deadline scanners.
 
-### 3.2 Data Collection
+### 2.3 AI Intelligence Tier
+- **Provider**: Google Cloud Vertex AI hosted in `asia-southeast1` (Singapore).
+- **Models**:
+  - `gemini-1.5-flash`: Fast classification determining whether an announcement is custom software, COTS, IT infrastructure, or non-software.
+  - `gemini-1.5-pro`: Deep multimodal extraction of legal, financial, and technical bidder qualification clauses from PDF/DOCX Terms of Reference.
+- **Resilience**: Zero client-side credential exposure. If cloud credentials are missing in local development, the system seamlessly falls back to offline mock datasets.
 
-The data collection component retrieves procurement announcements and their associated TOR documents.
+### 2.4 Data Tier (MongoDB Atlas)
+- **Database Engine**: MongoDB Atlas Cluster running MongoDB 7.0+.
+- **ODM**: Mongoose with singleton connection pooling to eliminate connection exhaustion across serverless and hot-reload states.
+- **Collections**: Discovered Procurements, Historical Benchmarks, User Bookmarks, Notifications, User Settings, Sync Logs, and Dead-Letter Queue (DLQ).
 
-Its responsibilities include:
+---
 
-- Collecting procurement information from supported sources.
-- Retrieving available TOR documents.
-- Passing collected documents to the processing pipeline.
-- Supporting synchronization with external government sources.
+## 3. External Data Ingestion Pipelines
 
-### 3.3 AI Document Processing
+| Source Name | Endpoint / Protocol | Data Scope | Extraction Mechanism |
+|---|---|---|---|
+| **Bangkok Metropolitan Administration (BMA)** | `http://egp2.bangkok.go.th/` | Municipal procurement notices & downloadable TOR documents across 50 district offices | HTML parsing, pagination crawl, and PDF document download |
+| **Electronic Government Procurement (e-GP)** | `http://www.gprocurement.go.th/` | National ministry and department procurement opportunities | REST / SOAP public open endpoints & RSS feeds |
+| **Open Government Data of Thailand (DGA)** | `https://data.go.th/` | Historical awarded contracts, budgets, and winner records | Public CKAN REST APIs |
 
-Google Cloud Vertex AI is specified for AI-assisted document processing.
+---
 
-The processing component is responsible for extracting important information from TOR documents, including:
+## 4. Cross-Cutting Concerns & Security
 
-- Project title
-- Department
-- Budget
-- Project scope
-- Submission deadline
-- Deliverables
-- Bidder qualifications
-- Contact information
-
-It also classifies procurement opportunities to identify software-related projects.
-
-The SRS requires the system to record extraction and classification confidence indicators. Records with insufficient confidence or incomplete information should be routed for administrator review rather than automatically treated as verified.
-
-### 3.4 Data Validation and Administrator Review
-
-AI-generated information may be incomplete or inaccurate. Therefore, TORBIDD includes validation and administrator review capabilities.
-
-This component supports:
-
-- Validating extracted fields.
-- Identifying incomplete information.
-- Reviewing low-confidence records.
-- Correcting procurement information and classifications.
-- Managing data quality.
-
-Administrator review is important because AI-generated results should not automatically be considered completely accurate.
-
-### 3.5 Database
-
-MongoDB Atlas is specified as the database service.
-
-It stores structured procurement opportunity information, including data extracted from TOR documents.
-
-The database supports the web application's procurement discovery and analysis functions.
-
-### 3.6 Web Application
-
-The web application provides the main interface for registered users, guests, and system administrators.
-
-The SRS describes user-facing functions such as:
-
-- Browsing procurement opportunities.
-- Searching and filtering opportunities.
-- Viewing procurement details.
-- Bookmarking opportunities.
-- Comparing opportunities.
-- Configuring notifications.
-- Accessing historical budget information.
-
-The interface must use a responsive layout to support desktop and mobile web browsers.
-
-### 3.7 Notification Services
-
-TORBIDD includes notification functionality for procurement opportunities and reminders.
-
-The SRS identifies email delivery as an external dependency and assumes support for both web/in-app and email notifications.
-
-The exact notification implementation and delivery provider should be documented separately once verified.
-
-## 4. Technology Stack
-
-The SRS identifies the following technologies and infrastructure:
-
-| Component                  | Technology                         |
-| -------------------------- | ---------------------------------- |
-| Database                   | MongoDB Atlas                      |
-| AI and Document Processing | Google Cloud Vertex AI             |
-| Deployment                 | Docker                             |
-| Application Interface      | Responsive Web Application         |
-| Hosting Environment        | Cloud-based production environment |
-
-### Technology Stack Clarification
-
-Important: There is currently a discrepancy between the project's stated technology stack and the SRS:
-
-- Project development instructions specify Next.js and Node.js.
-- SRS Section 2.5, Constraint CON-3, specifies a Django backend.
-- Both specify MongoDB Atlas, Vertex AI, and Docker-based deployment.
-
-The backend technology must be confirmed and the approved SRS updated if necessary. Until then, the final backend architecture should be considered Pending Confirmation.
-
-## 5. External Dependencies
-
-TORBIDD depends on several external services:
-
-| Dependency              | Purpose                     | Impact if Unavailable                                            |
-| ----------------------- | --------------------------- | ---------------------------------------------------------------- |
-| Government Data Sources | Procurement data collection | New data from the affected source may become unavailable.        |
-| Google Cloud Vertex AI  | AI-assisted TOR processing  | Extraction and classification may become unavailable.            |
-| MongoDB Atlas           | Data storage                | Users may be unable to access or update procurement information. |
-| Cloud Hosting           | Application deployment      | The application may become inaccessible.                         |
-| Email Delivery Service  | Email notifications         | Email alerts and reminders may not be delivered.                 |
-
-## 6. Security and Reliability Considerations
-
-The architecture should account for the following requirements:
-
-- Database and AI service credentials must be protected using server-side environment variables.
-- Sensitive credentials must not be exposed in client-side code or committed to the repository.
-- AI-generated information must be validated before being published.
-- Low-confidence or incomplete records must support administrator review.
-- The application must handle external service failures appropriately.
-- The application must support secure communication and applicable data-protection requirements.
-- Docker-based deployment must provide a consistent production environment.
-
-## 7. Architecture and Requirements Traceability
-
-The architecture supports the following SRS feature areas:
-
-| Architecture Component            | Related SRS Feature |
-| --------------------------------- | ------------------- |
-| User Authentication               | AUTH                |
-| Procurement Data Collection       | POD                 |
-| TOR Information Extraction        | TIE                 |
-| Software Project Classification   | SPC                 |
-| Procurement Detail Viewer         | PDV                 |
-| Opportunity Notifications         | ON                  |
-| Historical Price Data             | HPD                 |
-| Bookmarking and Comparison        | BOA                 |
-| User and Administrator Management | BM / UP / AP        |
-| Search and Filtering              | SSF                 |
-
-Refer to the Software Requirements Specification for the complete functional requirements and use case descriptions.
-
-## 8. References
-
-- [TORBIDD Repository](https://github.com/MTPeraya/TORBIDD)
-- [TORBIDD Software Requirements Specification](https://github.com/MTPeraya/TORBIDD/blob/main/docs/TORBIDD%20SRS.pdf)
-- [TORBIDD GitHub Project Board](https://github.com/users/MTPeraya/projects/2/views/1)
+1. **Security & Secrets**: Vertex AI service account credentials, database connection strings, and administrative tokens are strictly server-side and accessed via environment variables.
+2. **Idempotency & Deduplication**: All ingested notices receive a unique `contentHash` and `externalProjectId` index to guarantee that re-syncing never creates duplicates.
+3. **Resilience & DLQ**: Upstream failures trigger an exponential backoff policy (up to 3 retries). Unrecoverable failures are written to `SyncError` (Dead-Letter Queue) for administrator inspection.
+4. **Bilingual Accessibility**: Every user-facing model stores bilingual objects `{ th: string, en: string }` with Buddhist Era formatting (`พ.ศ. = ค.ศ. + 543`).
