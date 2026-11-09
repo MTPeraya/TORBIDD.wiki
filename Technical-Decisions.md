@@ -2,39 +2,10 @@
 
 ## Index of Architectural Decisions
 
-- [ADR-001: Migration to Full-Stack Next.js 16 (App Router) & Node.js](#adr-001-migration-to-full-stack-nextjs-16-app-router--nodejs)
-- [ADR-002: Document Database Selection — MongoDB Atlas](#adr-002-document-database-selection--mongodb-atlas)
 - [ADR-003: LLM Integration via Google Cloud Vertex AI (Gemini 1.5)](#adr-003-llm-integration-via-google-cloud-vertex-ai-gemini-15)
 - [ADR-004: Ingestion Pipeline Scope Rationalization](#adr-004-ingestion-pipeline-scope-rationalization)
 - [ADR-005: Client Resilience & Offline Mock Fallback Strategy](#adr-005-client-resilience--offline-mock-fallback-strategy)
 
----
-
-### ADR-001: Migration to Full-Stack Next.js 16 (App Router) & Node.js
-
-- **Status**: **Approved & Implemented**
-- **Date**: 2026-09-15
-- **Context**:
-  The initial course proposal and preliminary SRS Section 2.5 (CON-3) referenced a separate Django (Python) backend with a decoupled React frontend. During implementation, maintaining two distinct codebases (Python and TypeScript) introduced schema duplication, serialization overhead, and deployment complexity.
-- **Decision**:
-  Consolidate into a unified, full-stack **Next.js 16 (App Router)** and **Node.js** application written in strict TypeScript.
-- **Consequences**:
-  - **Positive**: Single language (TypeScript) across frontend components, route handlers, database schemas, and testing; eliminates cross-repository sync; reduces deployment footprint.
-  - **Negative**: Requires updating legacy SRS documentation to reflect the active Node.js / Next.js architecture.
-
----
-
-### ADR-002: Document Database Selection — MongoDB Atlas
-
-- **Status**: **Approved & Implemented**
-- **Date**: 2026-09-18
-- **Context**:
-  Thai government procurement notices vary widely in structure between municipal (BMA) and national (e-GP) systems. TOR documents have unpredictable sections, heterogeneous qualification clauses, and multilingual descriptions.
-- **Decision**:
-  Use **MongoDB Atlas** with **Mongoose ODM**.
-- **Consequences**:
-  - **Positive**: Flexible schema supports nested bilingual objects (`{ th, en }`), dynamic arrays of extracted clauses, and polymorphic metadata without painful schema migrations.
-  - **Negative**: Relational foreign-key constraints must be managed at the application/Mongoose layer.
 
 ---
 
