@@ -1,4 +1,4 @@
-# TORBIDD — Project Source of Truth & Documentation Guidelines
+# Project Source of Truth & Documentation Guidelines
 
 ## 1. Purpose
 
