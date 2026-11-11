@@ -1,4 +1,5 @@
 ## FEAT-02: AI TOR Document Extraction & Classification
+[← Back to Feature Details](Feature-Details)
 
 ### 1. Overview & Purpose
 Ingests dense government Terms of Reference (TOR) PDF documents (~50 pages), extracts critical contractual clauses, determines whether the project is software-related, and populates the **Five Core Business Pillars**.
