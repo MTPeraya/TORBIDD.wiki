@@ -24,7 +24,6 @@
 ### 💻 Engineering & Setup
 - [Development Setup](Development-Setup)
 - [Environment Variables](Environment-Variables)
-- [Database Seeding](Database-Seeding)
 - [Project & Task Management](Project-Task-Management)
 
 ### 🧪 Quality Assurance
