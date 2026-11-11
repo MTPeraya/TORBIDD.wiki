@@ -27,5 +27,5 @@ This document is the **Master Use Case Index** for the TORBIDD platform. It form
 | [UC-E](https://github.com/MTPeraya/TORBIDD/wiki/uc%E2%80%90e-6-procurement-notifications) | Procurement Notifications | Notification System | User / System | `—` | `—` |
 | [UC-F](https://github.com/MTPeraya/TORBIDD/wiki/uc%E2%80%90f-8-data-synchronization-and-source-management) | Data Synchronization & Source Management | Data Management | System Administrator | `—` | `—` |
 | [UC-TEST-01](https://github.com/MTPeraya/TORBIDD/wiki/uc%E2%80%90test%E2%80%9001-automated-unit-testing-suite-and-component-verification) | Automated Unit Testing Suite and Component Verification | Unit Testing | Developer / Tester | `—` | `—` |
-| [UC-TEST-02](uc-test-02-api-route-and-multi-service-integration-testing) | API Route and Multi-Service Integration Testing | Integration Testing | Developer / Tester | `—` | `—` |
+| [UC-TEST-02](https://github.com/MTPeraya/TORBIDD/wiki/uc%E2%80%90test%E2%80%9002-api-route-and-multi-service-integration-testing) | API Route and Multi-Service Integration Testing | Integration Testing | Developer / Tester | `—` | `—` |
 | [UC-TEST-03](uc-test-03-browser-level-end-to-end-user-flow-verification) | Browser-Level End-to-End User Flow Verification | End-to-End Testing | Developer / Tester | `—` | `—` |
