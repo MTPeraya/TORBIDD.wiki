@@ -1,7 +1,4 @@
 ## 🏛️ TORBIDD
-*Procurement Intelligence*
-
----
 
 ### 🏠 Project Overview
 - [Home](Home)
