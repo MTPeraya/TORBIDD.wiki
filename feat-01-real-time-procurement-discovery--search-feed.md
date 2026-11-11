@@ -1,4 +1,5 @@
 ## FEAT-01: Real-Time Procurement Discovery & Search Feed
+[← Back to Feature Details](Feature-Details)
 
 ### 1. Overview & Purpose
 Serves as the platform's primary discovery feed. It provides technology vendors with a responsive, multifaceted search engine to discover active Thai public and municipal software tenders.
