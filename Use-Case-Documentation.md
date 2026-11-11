@@ -22,7 +22,7 @@ This document is the **Master Use Case Index** for the TORBIDD platform. It form
 | [UC-10](https://github.com/MTPeraya/TORBIDD/wiki/uc-10-procurement-classification-and-categorization) | Procurement Classification & Categorization | Procurement Classification | System / AI Service | `—` | `—` |
 | [UC-A](https://github.com/MTPeraya/TORBIDD/wiki/uc-bookmark-and-unbookmark-procurement-opportunities) | Bookmark and Unbookmark Procurement Opportunities | Bookmark Management | User | `—` | `—` |
 | [UC-B](https://github.com/MTPeraya/TORBIDD/wiki/uc-locate-saved-procurement-opportunities) | Locate Saved Procurement Opportunities | Saved Opportunities | User | `—` | `—` |
-| [UC-C](uc-ai-rate-limit-auto-switching) | AI Rate-Limit Auto-Switching | AI Service Management | System | `—` | `—` |
+| [UC-C](https://github.com/MTPeraya/TORBIDD/wiki/uc-ai-rate-limit-auto-switching) | AI Rate-Limit Auto-Switching | AI Service Management | System | `—` | `—` |
 | [UC-D](uc-automated-thai-english-content-translation) | Automated Thai–English Content Translation for Procurement Data | Data Translation | System / AI Service | `—` | `—` |
 | [UC-E](uc-6-procurement-notifications) | Procurement Notifications | Notification System | User / System | `—` | `—` |
 | [UC-F](uc-8-data-synchronization-and-source-management) | Data Synchronization & Source Management | Data Management | System Administrator | `—` | `—` |
