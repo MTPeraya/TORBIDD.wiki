@@ -1,4 +1,5 @@
 ## FEAT-06: Administration Panel & Ingestion Audit Monitoring
+[← Back to Feature Details](Feature-Details)
 
 ### 1. Overview & Purpose
 Provides system administrators with tools to monitor automated scraping pipelines, audit AI extraction confidence, override project classifications, and manage system users.
