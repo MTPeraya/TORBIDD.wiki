@@ -1,33 +1,42 @@
-## TORBIDD *Software Procurement Intelligence Platform*
+## 🏛️ TORBIDD
+*Procurement Intelligence*
 
 ---
 
-### 🏠 Project
-- [Home](https://github.com/MTPeraya/TORBIDD/wiki/Home)
-- [Project Source of Truth & Documentation Guidelines](Project-Source-of-Truth-&-Documentation-Guidelines)
-- [Software Requirements Specification](https://github.com/MTPeraya/TORBIDD/blob/main/docs/TORBIDD%20SRS.pdf)
+### 🏠 Project Overview
+- [Home](Home)
+- [Documentation Guidelines](Project-Source-of-Truth-&-Documentation-Guidelines)
+- [Software Requirements (SRS)](https://github.com/MTPeraya/TORBIDD/blob/main/docs/TORBIDD%20SRS.pdf)
+- [Technical Decisions (ADR)](Technical-Decisions)
 
-### 🏗️ System Design
-- [System Architecture](https://github.com/MTPeraya/TORBIDD/wiki/System-Architecture)
-- [Database Design](https://github.com/MTPeraya/TORBIDD/wiki/Database-Design)
-- [UI/UX Design & Prototype](https://github.com/MTPeraya/TORBIDD/wiki/UI-UX-Design)
+### 🏗️ System Design (SDD)
+- [System Architecture](System-Architecture)
+- [Database Design](Database-Design)
+- [API Documentation](API-Documentation)
+- [Security Considerations](Security-Considerations)
+- [UI/UX Design & Prototype](UI-UX-Design)
+- [Deployment Architecture](Deployment-Architecture)
 
 ### 📋 Requirements & Features
 - [Feature Overview](Feature-Overview)
-- [Use Case Documentation](Use-Case-Documentation)
 - [Feature Details](Feature-Details)
+- [Use Case Documentation](Use-Case-Documentation)
 - [Requirement Traceability](Requirement-Traceability)
+- [Notification Requirements](Notification-Requirements)
 
-### 💻 Development
-- [Development Setup](https://github.com/MTPeraya/TORBIDD/wiki/Development-Setup)
-- [API Documentation](https://github.com/MTPeraya/TORBIDD/wiki/API-Documentation)
-- [Project Task Management](https://github.com/MTPeraya/TORBIDD/wiki/Project-Task-Management)
-- [Technical Decisions (ADR)](https://github.com/MTPeraya/TORBIDD/wiki/Technical-Decisions)
+### 💻 Engineering & Setup
+- [Development Setup](Development-Setup)
+- [Environment Variables](Environment-Variables)
+- [Database Seeding](Database-Seeding)
+- [Project & Task Management](Project-Task-Management)
 
-### 🧪 Testing & QA
-- [Testing Documentation](https://github.com/MTPeraya/TORBIDD/wiki/Testing-Documentation)
+### 🧪 Quality Assurance
+- [Testing Documentation](Testing-Documentation)
+- [Verification Checklist](Verification-Checklist)
 
 ---
 
-[GitHub Repository](https://github.com/MTPeraya/TORBIDD) 
-[GitHub Project Board](https://github.com/users/MTPeraya/projects/2/views/1)
+### 🔗 Quick Links
+- 💻 [GitHub Repository](https://github.com/MTPeraya/TORBIDD)
+- 📋 [Project Sprint Board](https://github.com/users/MTPeraya/projects/2/views/1)
+- 🐳 [Container Registry (GHCR)](https://github.com/MTPeraya/TORBIDD/pkgs/container/torbidd-app)
