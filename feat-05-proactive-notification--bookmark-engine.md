@@ -1,4 +1,5 @@
 ## FEAT-05: Proactive Notification & Bookmark Engine
+[← Back to Feature Details](Feature-Details)
 
 ### 1. Overview & Purpose
 Monitors incoming tenders and status updates, immediately alerting vendors when an opportunity matches their technical capabilities, budget thresholds, or bookmarked watchlists.
