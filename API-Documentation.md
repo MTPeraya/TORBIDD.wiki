@@ -88,5 +88,5 @@ sequenceDiagram
 - [5. Bookmarks & User Settings](5-bookmarks--user-settings)
 - [6. Notifications Subsystem](6-notifications-subsystem)
 - [7. Document Serving](7-document-serving)
-- [8. Ingestion & Administration](8-ingestion--administration)
+- [8. Ingestion & Administration](8.-ingestion-and-administration-API)
 
