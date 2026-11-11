@@ -114,3 +114,5 @@ This feature completes the bilingual pipeline end-to-end by adding an `AutoTrans
 | **9** | Unit & Integration Tests for Translation Pipeline | **Todo** | 4 hrs |
 
 **Total Estimated Time: 29 hours**
+
+Issue: [#387](https://github.com/MTPeraya/TORBIDD/issues/387)
