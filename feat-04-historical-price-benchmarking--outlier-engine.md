@@ -1,4 +1,5 @@
 ## FEAT-04: Historical Price Benchmarking & Outlier Engine
+[← Back to Feature Details](Feature-Details)
 
 ### 1. Overview & Purpose
 Empowers technology bidders to formulate competitive pricing strategies by comparing current procurement budgets against historical awarded contracts across BMA and central government agencies.
