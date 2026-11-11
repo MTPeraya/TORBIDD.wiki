@@ -29,7 +29,6 @@
 
 ### 🧪 Quality Assurance
 - [Testing Documentation](Testing-Documentation)
-- [Verification Checklist](Verification-Checklist)
 
 ---
 
