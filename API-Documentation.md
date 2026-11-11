@@ -81,7 +81,7 @@ sequenceDiagram
 
 ## 📑 API Directory
 
-- [1. Procurement Opportunities & Projects](1-Procurement-Opportunities--Projects)
+- [1. Procurement Opportunities & Projects](1.-Procurement-Opportunities-and-Projects-API)
 - [2. Historical Price Analysis & Benchmarks](2-historical-price-analysis--benchmarks)
 - [3. AI Document Intelligence & Classification](3-ai-document-intelligence--classification)
 - [4. User Authentication & Session](4-user-authentication--session)
