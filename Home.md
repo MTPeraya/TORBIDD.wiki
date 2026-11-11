@@ -18,11 +18,11 @@ Major documentation categories use a **Parent Hub (Index Page)** structure:
 
 ```
 [Wiki Home]
-   ├── [Use Case Documentation (Index)] ───► [UC-01: Discover Tenders]
-   │                                   └───► [UC-02: AI TOR Analysis]
+   ├── [Use Case Documentation (Index)] ───► [UC-01]
+   │                                   └───► [UC-02]
    │
-   ├── [Feature Details (Index)] ──────────► [FEAT-01: Procurement Feed]
-   │                                   └───► [FEAT-02: Vertex AI Parser]
+   ├── [Feature Details (Index)] ──────────► [FEAT-01]
+   │                                   └───► [FEAT-02]
    │
    └── [API Documentation (Index)] ────────► [API: Projects Endpoints]
                                        └───► [API: Historical & Benchmarks]
@@ -35,7 +35,7 @@ Major documentation categories use a **Parent Hub (Index Page)** structure:
 | 👨‍💻 **Software Developer / DevOps** | 1. [Development Setup](Development-Setup)<br>2. [System Architecture](System-Architecture)<br>3. [Database Design](Database-Design)<br>4. [API Documentation](API-Documentation) |
 | 📋 **Product Owner / Evaluator** | 1. [Software Requirements Specification (SRS)](https://github.com/MTPeraya/TORBIDD/blob/main/docs/TORBIDD%20SRS.pdf)<br>2. [Feature Overview](Feature-Overview)<br>3. [Use Case Documentation](Use-Case-Documentation)<br>4. [Requirement Traceability](Requirement-Traceability) |
 | 🧪 **QA Engineer / Tester** | 1. [Requirement Traceability](Requirement-Traceability)<br>2. [Testing Documentation](Testing-Documentation) |
-| 🛡️ **Security & Infra Reviewer** | 1. [Security Considerations](Security-Considerations)<br>2. [Deployment Architecture](Deployment-Architecture)<br>3. [Technical Decisions (ADR)](Technical-Decisions) |
+| 🛡️ **Security & Infra Reviewer** | 1. [Deployment Architecture](Deployment-Architecture)<br>2. [Technical Decisions (ADR)](Technical-Decisions) |
 
 ### 3. Documentation Status Badges
 Pages in this wiki indicate their current review state using standardized badges:
@@ -115,21 +115,9 @@ flowchart TD
 - [Feature Overview](Feature-Overview)
   - High-level overview of functional capabilities and platform modules.
 - [Feature Details](Feature-Details) *(Index Page)*
-  - Links to specific feature specifications:
-    - [FEAT-01: Real-Time Procurement Discovery](Feature-Details#feat-01-real-time-procurement-discovery)
-    - [FEAT-02: Vertex AI TOR Document Extraction](Feature-Details#feat-02-vertex-ai-tor-document-extraction)
-    - [FEAT-03: Historical Pricing & Market Benchmark](Feature-Details#feat-03-historical-pricing--market-benchmark)
-    - [FEAT-04: Bookmarks & Alert Engine](Feature-Details#feat-04-bookmarks--alert-engine)
 - [Use Case Documentation](Use-Case-Documentation) *(Index Page)*
-  - Links to detailed use case specifications:
-    - [UC-01: Search & Filter Procurement Opportunities](Use-Case-Documentation#uc-01)
-    - [UC-02: Parse TOR Specifications & Analyze Go/No-Go](Use-Case-Documentation#uc-02)
-    - [UC-03: Benchmark Historical Bid Pricing](Use-Case-Documentation#uc-03)
-    - [UC-04: Manage Alert Notifications & Bookmarks](Use-Case-Documentation#uc-04)
 - [Requirement Traceability](Requirement-Traceability)
   - Traceability mapping from SRS requirements to features, test cases, and code modules.
-- [Notification Engine Requirements](Notification-Requirements)
-  - User alert criteria, digest frequency, and email/webhook payloads.
 
 ### 4. Development & Engineering Guides
 - [Development Setup](Development-Setup)
@@ -141,7 +129,6 @@ flowchart TD
 
 ### 5. Testing & Quality Assurance
 - [Testing Documentation](Testing-Documentation) *(Index Page)*
-  - Unit testing with Jest, React Testing Library, and mock API suites.
 ---
 
 ## 🛠️ Project Technology Stack
