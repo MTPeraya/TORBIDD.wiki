@@ -34,7 +34,7 @@ Major documentation categories use a **Parent Hub (Index Page)** structure:
 |---|---|
 | 👨‍💻 **Software Developer / DevOps** | 1. [Development Setup](Development-Setup)<br>2. [System Architecture](System-Architecture)<br>3. [Database Design](Database-Design)<br>4. [API Documentation](API-Documentation) |
 | 📋 **Product Owner / Evaluator** | 1. [Software Requirements Specification (SRS)](https://github.com/MTPeraya/TORBIDD/blob/main/docs/TORBIDD%20SRS.pdf)<br>2. [Feature Overview](Feature-Overview)<br>3. [Use Case Documentation](Use-Case-Documentation)<br>4. [Requirement Traceability](Requirement-Traceability) |
-| 🧪 **QA Engineer / Tester** | 1. [Requirement Traceability](Requirement-Traceability)<br>2. [Testing Documentation](Testing-Documentation)<br>3. [Verification Checklist](Verification-Checklist) |
+| 🧪 **QA Engineer / Tester** | 1. [Requirement Traceability](Requirement-Traceability)<br>2. [Testing Documentation](Testing-Documentation) |
 | 🛡️ **Security & Infra Reviewer** | 1. [Security Considerations](Security-Considerations)<br>2. [Deployment Architecture](Deployment-Architecture)<br>3. [Technical Decisions (ADR)](Technical-Decisions) |
 
 ### 3. Documentation Status Badges
@@ -136,17 +136,12 @@ flowchart TD
   - Local environment prerequisites, package installation, and execution.
 - [Environment Variables Setup](Environment-Variables)
   - MongoDB Atlas strings, GCP service account credentials, and model flags.
-- [Database Seeding & Verification](Database-Seeding)
-  - Running seed scripts and verifying populated collections.
 - [GitHub Project & Task Management](Project-Task-Management)
   - Branching conventions (`implement/feature-name`), PR review workflow, and project board.
 
 ### 5. Testing & Quality Assurance
 - [Testing Documentation](Testing-Documentation) *(Index Page)*
   - Unit testing with Jest, React Testing Library, and mock API suites.
-- [Verification Checklist](Verification-Checklist)
-  - Pre-merge and pre-deployment automated checks and manual inspection steps.
-
 ---
 
 ## 🛠️ Project Technology Stack
