@@ -10,8 +10,6 @@
 - [System Architecture](System-Architecture)
 - [Database Design](Database-Design)
 - [API Documentation](API-Documentation)
-- [Security Considerations](Security-Considerations)
-- [UI/UX Design & Prototype](UI-UX-Design)
 - [Deployment Architecture](Deployment-Architecture)
 
 ### 📋 Requirements & Features
