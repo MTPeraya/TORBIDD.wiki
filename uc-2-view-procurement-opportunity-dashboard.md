@@ -28,17 +28,6 @@ A user accesses the TORBIDD homepage to view the procurement opportunity dashboa
 1. The user has accessed the TORBIDD website.
 2. The system has active procurement records available in the database.
 
-#### User Flow Diagram
-```mermaid
-flowchart TD
-    Start([User navigates to Homepage]) --> Fetch[System fetches active software tenders]
-    Fetch --> Check{Active tenders exist?}
-    Check -->|No| EmptyState[Display 'No active opportunities currently available']
-    Check -->|Yes| RenderCards[Render Project Cards:\n- Title\n- Issuing Department\n- Estimated Budget\n- Submission Deadline]
-    Fetch -->|DB/Network Error| ErrState[Display error message & retry prompt]
-    RenderCards --> UserClick[User clicks procurement card]
-    UserClick --> DetailPage([Redirect to Full Procurement Details Page])
-```
 
 #### Main Flow
 1. The user navigates to the TORBIDD homepage (Opportunity Dashboard).
