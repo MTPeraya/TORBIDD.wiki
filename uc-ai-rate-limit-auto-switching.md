@@ -1,5 +1,4 @@
-Issue: [#307](Rate-limit auto-switching fallback chain with Vertex AI as last provider
-https://github.com/MTPeraya/TORBIDD/issues/307)
+Issue: [#307](https://github.com/MTPeraya/TORBIDD/issues/307)
 
 # Rate-limit auto-switching fallback chain with Vertex AI as last provider
 
