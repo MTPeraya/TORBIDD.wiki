@@ -10,7 +10,7 @@ This document provides in-depth technical and functional specifications for the 
 
 | Feature ID | Feature Name | Primary Module / Service | SRS Mapping | Related Use Case | Priority | Status |
 |---|---|---|---|---|---|---|
-| [FEAT-01](#feat-01-real-time-procurement-discovery--search-feed) | Real-Time Procurement Discovery & Search Feed | `procurement-search.ts`, `procurement-filter.ts` | 3.3, 3.4 | UC-2, UC-3 | `High` | `🟢 Stable` |
+| [FEAT-01](feat-01-real-time-procurement-discovery--search-feed) | Real-Time Procurement Discovery & Search Feed | `procurement-search.ts`, `procurement-filter.ts` | 3.3, 3.4 | UC-2, UC-3 | `High` | `🟢 Stable` |
 | [FEAT-02](#feat-02-ai-tor-document-extraction--classification) | AI TOR Document Extraction & Classification | `services/ai/`, `services/ingestion/` | 3.5, 3.6 | UC-4 | `High` | `🟢 Stable` |
 | [FEAT-03](#feat-03-procurement-detail-viewer--bidno-bid-decision-sheet) | Detail Viewer & Bid/No-Bid Decision Sheet | `ProcurementProject.ts`, `/projects/[id]` | 3.7 | UC-5 | `High` | `🟢 Stable` |
 | [FEAT-04](#feat-04-historical-price-benchmarking--outlier-engine) | Historical Price Benchmarking & Outlier Engine | `HistoricalProject.ts`, `/api/historical` | 3.9, 3.10 | UC-7 | `High` | `🟢 Stable` |
