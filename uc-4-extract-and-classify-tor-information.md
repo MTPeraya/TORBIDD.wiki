@@ -28,24 +28,6 @@ The system ingests a government TOR PDF, extracts structured metadata into the F
 1. A new procurement announcement and TOR PDF have been downloaded by the scraper.
 2. The AI Service is online and reachable.
 
-#### User Flow Diagram
-```mermaid
-flowchart TD
-    NewNotice[New Notice & TOR PDF Ingested] --> SubmitAI[Submit PDF to AI Service]
-    SubmitAI --> CheckAI{AI Service Available?}
-    CheckAI -->|No (A2)| QueueRetry[Log error in SyncError & schedule retry]
-    CheckAI -->|Yes| ParsePDF[Extract Thai text, tables & 5-Pillar data]
-    ParsePDF --> CheckPDF{PDF Readable?}
-    CheckPDF -->|Corrupted/Unreadable (A1)| QueueAdminReview[Flag incomplete & queue for Admin Review]
-    CheckPDF -->|Valid| Classify[Classify Software vs Non-Software + Confidence Score]
-    Classify --> IsSoftware{Software-Related & Confidence OK?}
-    IsSoftware -->|No (A4)| ExcludePublic[Exclude from public dashboard; retain for audit]
-    IsSoftware -->|Yes| Validate[Validate extracted fields with Zod]
-    Validate --> Publish[Publish structured record to Opportunity Dashboard]
-    ExcludePublic --> AdminReview{Admin Reviews False Positive? (A5)}
-    AdminReview -->|Confirm Non-Software| DeleteItem[Mark confirmed non-software & apply retention policy]
-    AdminReview -->|Override to Software| Publish
-```
 
 #### Main Flow
 1. Data Collection Service submits the TOR document to the AI Service.
