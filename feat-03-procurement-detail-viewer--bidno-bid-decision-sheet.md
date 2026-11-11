@@ -1,4 +1,5 @@
 ## FEAT-03: Procurement Detail Viewer & Bid/No-Bid Decision Sheet
+[← Back to Feature Details](Feature-Details)
 
 ### 1. Overview & Purpose
 Presents the full intelligence dossier for a selected procurement opportunity. Rather than skimming 50-page legal documents, users review an executive **Bid / No-Bid Decision Sheet** summarizing financial attractiveness, technical feasibility, and mandatory qualification gates.
