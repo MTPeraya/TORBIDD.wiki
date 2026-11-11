@@ -30,6 +30,7 @@ The actor searches for software-related government procurement opportunities usi
 2. The actor has opened the opportunity dashboard.
 
 #### User Flow Diagram
+
 ```mermaid
 flowchart TD
     Dashboard[Open Dashboard] --> ApplyInput[Enter keywords / select filters:\n- Category\n- Department\n- Budget Range\n- Deadline\n- Sort Order]
