@@ -85,4 +85,5 @@ Additional categories may be added if required by the project requirements.
 * [ ] Administrators can identify incorrectly classified procurements.
 * [ ] The system handles procurements where classification cannot be determined and allows them to be reviewed.
 
-### 📋 Issue: [#246](https://github.com/users/MTPeraya/projects/2/views/1?filterQuery=Procurement+Classification+%26+Categorization&pane=issue&itemId=257676713&issue=MTPeraya%7CTORBIDD%7C246)
+
+### Issue: [#246](https://github.com/users/MTPeraya/projects/2/views/1?filterQuery=Procurement+Classification+%26+Categorization&pane=issue&itemId=257676713&issue=MTPeraya%7CTORBIDD%7C246)
