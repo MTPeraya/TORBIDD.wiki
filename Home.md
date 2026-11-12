@@ -45,45 +45,10 @@ Pages in this wiki indicate their current review state using standardized badges
 
 ---
 
-## 🧭 System Context Overview
+## 🧭 System Architecture
 
-```mermaid
-flowchart TD
-    subgraph ExternalSources["External Public Data Sources"]
-        BMA["BMA e-Procurement\n(egp2.bangkok.go.th)"]
-        EGP["National e-GP\n(gprocurement.go.th)"]
-        DGA["Open Data Thailand\n(data.go.th)"]
-    end
+![TORBIDD System Architecture and Data Flow](https://github.com/MTPeraya/TORBIDD/blob/main/docs/TORBIDD%20System%20Architecture%20and%20Data%20Flow.png)
 
-    subgraph TORBIDD["TORBIDD Application Platform (Next.js 16 / Node.js)"]
-        Ingest["Ingestion & Scraping Pipeline\n(PDF/Notice Poller)"]
-        APILayer["REST Route Handlers\n(Next.js App Router + Zod)"]
-        AIService["AI Orchestration Service\n(Multimodal TOR Extraction & Classification)"]
-        Analytics["Analytics & Benchmarking Engine\n(IQR, Median, Agency Distribution)"]
-        UI["Web Portal UI\n(React 19, Chart.js, Dark/Light Theme)"]
-    end
-
-    subgraph AICloud["Google Cloud Platform"]
-        VertexAI["Vertex AI\n(Gemini 1.5 Pro / Flash)"]
-    end
-
-    subgraph Database["Cloud Database Layer"]
-        Atlas[("MongoDB Atlas\n(Projects, Historical, Bookmarks, Settings)")]
-    end
-
-    subgraph Users["End Users"]
-        Vendor["Tech Vendors / Bidders\n(SMEs & Enterprise Software Firms)"]
-    end
-
-    ExternalSources -->|Tenders, TOR PDFs, Award Data| Ingest
-    Ingest -->|Raw Notices & Documents| AIService
-    AIService <-->|Document Extraction & Classification| VertexAI
-    AIService -->|Structured Project Data| Atlas
-    Atlas <-->|Mongoose Queries| APILayer
-    APILayer <-->|Aggregated Metrics| Analytics
-    APILayer <-->|JSON Data| UI
-    Vendor <-->|Browse, Search, Benchmark, Save Alerts| UI
-```
 
 ---
 
