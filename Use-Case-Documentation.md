@@ -20,9 +20,9 @@ This document is the **Master Use Case Index** for the TORBIDD platform. It form
 | [UC-8](uc-8-manage-user-profile-and-preferences) | Manage User Profile and Preferences | 3.11 Bookmarks & 3.12 User Profile | Registered User | `Medium` | `🟢 Stable` |
 | [UC-9](uc-9-manage-users) | Manage Users | 3.13 Administration Panel | System Administrator | `Medium` | `🟢 Stable` |
 | [UC-10](https://github.com/MTPeraya/TORBIDD/wiki/uc-10-procurement-classification-and-categorization) | Procurement Classification & Categorization | Procurement Classification | System / AI Service | `High` | `🟢 Stable` |
-| [UC-A](https://github.com/MTPeraya/TORBIDD/wiki/uc-bookmark-and-unbookmark-procurement-opportunities) | Bookmark and Unbookmark Procurement Opportunities | Bookmark Management | User | `Medium` | `🟢 Stable` |
-| [UC-B](https://github.com/MTPeraya/TORBIDD/wiki/uc-locate-saved-procurement-opportunities) | Locate Saved Procurement Opportunities | Saved Opportunities | User | `Medium` | `🟢 Stable` |
-| [UC-C](https://github.com/MTPeraya/TORBIDD/wiki/uc-ai-rate-limit-auto-switching) | AI Rate-Limit Auto-Switching | AI Service Management | System | `High` | `🟢 Stable` |
+| [UC-A](https://github.com/MTPeraya/TORBIDD/wiki/uc%E2%80%90a-bookmark-and-unbookmark-procurement-opportunities) | Bookmark and Unbookmark Procurement Opportunities | Bookmark Management | User | `Medium` | `🟢 Stable` |
+| [UC-B](https://github.com/MTPeraya/TORBIDD/wiki/uc%E2%80%90b-locate-saved-procurement-opportunities) | Locate Saved Procurement Opportunities | Saved Opportunities | User | `Medium` | `🟢 Stable` |
+| [UC-C](https://github.com/MTPeraya/TORBIDD/wiki/uc%E2%80%90c-ai-rate-limit-auto-switching) | AI Rate-Limit Auto-Switching | AI Service Management | System | `High` | `🟢 Stable` |
 | [UC-D](https://github.com/MTPeraya/TORBIDD/wiki/uc%E2%80%90d-automated-thai-english-content-translation) | Automated Thai–English Content Translation for Procurement Data | Data Translation | System / AI Service | `Medium` | `🟢 Stable` |
 | [UC-E](https://github.com/MTPeraya/TORBIDD/wiki/uc%E2%80%90e-6-procurement-notifications) | Procurement Notifications | Notification System | User / System | `High` | `🟢 Stable` |
 | [UC-F](https://github.com/MTPeraya/TORBIDD/wiki/uc%E2%80%90f-8-data-synchronization-and-source-management) | Data Synchronization & Source Management | Data Management | System Administrator | `High` | `🟢 Stable` |
