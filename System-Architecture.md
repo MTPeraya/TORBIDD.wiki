@@ -6,57 +6,8 @@ TORBIDD (**Software Procurement Intelligence Platform**) is a modern, full-stack
 
 The platform continuously aggregates public software procurement notices and Terms of Reference (TOR) specifications from Thai government portals, extracts and classifies software opportunities with Large Language Models (LLMs), evaluates bidder qualifications, benchmarks historical award prices, and delivers proactive notifications to technology vendors.
 
-```mermaid
-flowchart TD
-    subgraph ExternalSources["External Public Data Sources"]
-        BMA["BMA e-Procurement\n(egp2.bangkok.go.th)"]
-        EGP["Comptroller General e-GP\n(gprocurement.go.th)"]
-        DGA["Open Government Data\n(data.go.th)"]
-    end
+![TORBIDD System Architecture and Data Flow](https://github.com/MTPeraya/TORBIDD/blob/main/docs/TORBIDD%20System%20Architecture%20and%20Data%20Flow.png)
 
-    subgraph IngestionLayer["Ingestion & Normalization Layer"]
-        Crawler["Crawler & Polling Clients\n(bma-client, egp-client, dga-client)"]
-        Resilience["Resilience & Retry Policies\n(Exponential Backoff & DLQ)"]
-        Normalizer["Normalizer & Transformation\n(Thai Buddhist Era Dates, Currency)"]
-    end
-
-    subgraph AILayer["AI Intelligence Layer (Server-Side)"]
-        VertexClient["Vertex AI Client (asia-southeast1)"]
-        Classifier["Project Classifier\n(Gemini 1.5 Flash)"]
-        TORExtractor["TOR Clause & Qualification Extractor\n(Gemini 1.5 Pro)"]
-    end
-
-    subgraph CoreBackend["Next.js App Router (Server Services)"]
-        RouteHandlers["Route Handlers (/api/*)"]
-        MatchingEngine["Procurement Matching Engine"]
-        DiffScanner["Procurement Diff & Deadline Scanner"]
-        AdminService["Admin Review & Override Console"]
-    end
-
-    subgraph StorageLayer["Data & Persistence Layer"]
-        Mongo["MongoDB Atlas\n(Mongoose ODM + Connection Pooling)"]
-        Collections["Projects | Historical | Notifications\nBookmarks | UserSettings | SyncLogs"]
-    end
-
-    subgraph Frontend["Presentation Layer (Client & Server Components)"]
-        UI["AppShell & Topbar / Sidebar\n(Dark/Light Theme + Bilingual TH/EN)"]
-        Explorer["Opportunities Explorer & Filters"]
-        DetailView["Detail View (TOR Viewer & Go/No-Go Checklist)"]
-        HistoricalView["Historical Analytics & Chart.js Visualizers"]
-        NotifCenter["Notification Center & Feed"]
-    end
-
-    ExternalSources --> Crawler
-    Crawler --> Resilience --> Normalizer
-    Normalizer --> RouteHandlers
-    RouteHandlers --> VertexClient
-    VertexClient --> Classifier
-    VertexClient --> TORExtractor
-    Classifier & TORExtractor --> StorageLayer
-    StorageLayer --> CoreBackend
-    CoreBackend --> UI
-    UI --> Explorer & DetailView & HistoricalView & NotifCenter
-```
 
 ---
 
