@@ -1,4 +1,4 @@
-# 🏛️ TORBIDD Wiki: Project Source of Truth
+# 🏛️ TORBIDD Wiki
 
 Welcome to the official documentation and engineering source of truth for the **TORBIDD Software Procurement Intelligence Platform** (*แพลตฟอร์มข่าวกรองการจัดซื้อจัดจ้างซอฟต์แวร์ภาครัฐ*).
 
